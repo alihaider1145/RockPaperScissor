@@ -1,10 +1,6 @@
 
-//initialize integer variables named 'humanWins' and 'compWins' with values 0
-let humanWins = 0, compWins = 0;
 
-function humanTurn() {
-    return (prompt("Your Turn, Enter Rock, Paper or Scissor!"));
-}
+let humanWins = 0, compWins = 0;
 
 function compTurn() {
     let ranNum = Math.random()*100;
@@ -19,31 +15,35 @@ function compTurn() {
     }
 }
 
-//check if round is less than 6
-for(let round=1;round<6;round++){
-    //take human choice using prompt
-    let humanChoice = humanTurn().toLowerCase();
+const choices = document.querySelector(".choices");
+choices.addEventListener('click',playRound)
 
-    //generate computer choice by generating a random number(<33:rock,>33 and <66:paper,<100:scissor)
-    let compChoice = compTurn().toLowerCase();
+const results = document.querySelector(".results");
 
-    //choose winner
-    //human wins conditions
-    if ((humanChoice==='rock'&&compChoice==='scissor')||(humanChoice==='scissor'&&compChoice==='paper')||(humanChoice==='paper'&&compChoice==='rock')) {
-        humanWins++;
-        console.log(`You win! Your score:${humanWins}, Bot score:${compWins}.`);
-    }
 
-    //computer wins conditions
-    else if((compChoice==='rock'&&humanChoice==='scissor')||(compChoice==='scissor'&&humanChoice==='paper')||(compChoice==='paper'&&humanChoice==='rock')) {
-        compWins++;
-        console.log(`You lose :( Your score:${humanWins}, Bot score:${compWins}.`);
-    }
+function playRound(e){
+let humanChoice = e.target.textContent.toLowerCase();
+let compChoice = compTurn().toLowerCase();
 
-    else{
-        
-        console.log(`It's a tie. Your score:${humanWins}, Bot score:${compWins}.`)
-    }
+if ((humanChoice==='rock'&&compChoice==='scissor')||(humanChoice==='scissor'&&compChoice==='paper')||(humanChoice==='paper'&&compChoice==='rock')) {
+    humanWins++;
+    results.textContent = `You win! Your score:${humanWins}, Bot score:${compWins}.`;
 }
 
-console.log(`The game results are: Your score:${humanWins}, Bot score:${compWins}.`);
+else if((compChoice==='rock'&&humanChoice==='scissor')||(compChoice==='scissor'&&humanChoice==='paper')||(compChoice==='paper'&&humanChoice==='rock')) {
+    compWins++;
+    results.textContent = `You lose :( Your score:${humanWins}, Bot score:${compWins}.`;
+}
+
+else{
+    
+    results.textContent = `It's a tie. Your score:${humanWins}, Bot score:${compWins}.`;
+}
+
+
+results.textContent = `The game results are: Your score:${humanWins}, Bot score:${compWins}.`;
+
+}
+
+
+
